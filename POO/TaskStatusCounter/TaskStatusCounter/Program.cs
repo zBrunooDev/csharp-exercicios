@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using TaskStatusCounter.Entities;
-using TaskStatusCounter.Entities.Enums.StatusActivity;
+using TaskStatusCounter.Entities.Enums;
 
 namespace TaskStatusCounter
 {
@@ -24,7 +24,7 @@ namespace TaskStatusCounter
             {
                 new Activity { Name = "Enviar folha de ponto", Priority = Priority.High },
                 new Activity { Name = "Conferir benefícios", Priority = Priority.Medium },
-                new Activity { Name = "Subir nota fiscal", Priority = Priority.High },
+                new Activity { Name = "Subir nota fiscal",   Priority = Priority.High },
                 new Activity { Name = "Atualizar relatório", Priority = Priority.Low },
                 new Activity { Name = "Responder solicitação", Priority = Priority.High },
                 new Activity { Name = "Revisar cadastro", Priority = Priority.Medium }
@@ -37,6 +37,22 @@ namespace TaskStatusCounter
             Console.WriteLine("Pending: " + pending.Count());
             Console.WriteLine("In Progress: " + inProgress.Count());
             Console.WriteLine("Completed: " + Completed.Count());
+
+            Console.WriteLine("------------------------------------------------");
+
+            Console.WriteLine("Priorities: ");
+
+            Console.WriteLine("------------------------------------------------");
+
+            var priorities = OrderActivities.Where(a => a.Priority == Priority.High);
+            int prioritiesCount = priorities.Count();
+
+            foreach(var activity in priorities)
+            {
+                Console.WriteLine(activity.Name);
+            }
+
+            Console.WriteLine("Total: " + prioritiesCount);
         }
     }
 }

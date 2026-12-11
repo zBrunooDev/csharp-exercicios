@@ -12,5 +12,7 @@ namespace TaskStatusCounter.Entities
         public string Name { get; set; }
         public StatusActivity Status { get; set; }
 
+        public Priority Priority { get; set; }
+
     }
 }
