@@ -12,22 +12,12 @@ namespace TaskStatusCounter
         {
             List<Activity> activities = new List<Activity>
             {
-                new Activity() { Name = "Enviar folha de ponto", Status = Entities.Enums.StatusActivity.Completed},
-                new Activity() { Name = "Conferir benefícios", Status = Entities.Enums.StatusActivity.InProgress},
-                new Activity() { Name = "Subir nota fiscal", Status = Entities.Enums.StatusActivity.Pending},
-                new Activity() { Name = "Atualizar relatório", Status = Entities.Enums.StatusActivity.Pending},
-                new Activity() { Name = "Responder solicitação", Status = Entities.Enums.StatusActivity.Completed}
+                new Activity() { Name = "Enviar folha de ponto", Status = Entities.Enums.StatusActivity.Completed, Priority = Priority.High},
+                new Activity() { Name = "Conferir benefícios", Status = Entities.Enums.StatusActivity.InProgress, Priority = Priority.Medium},
+                new Activity() { Name = "Subir nota fiscal", Status = Entities.Enums.StatusActivity.Pending, Priority = Priority.High},
+                new Activity() { Name = "Atualizar relatório", Status = Entities.Enums.StatusActivity.Pending, Priority = Priority.Low},
+                new Activity() { Name = "Responder solicitação", Status = Entities.Enums.StatusActivity.Completed, Priority = Priority.High}
 
-            };
-
-            List<Activity> OrderActivities = new List<Activity>
-            {
-                new Activity { Name = "Enviar folha de ponto", Priority = Priority.High },
-                new Activity { Name = "Conferir benefícios", Priority = Priority.Medium },
-                new Activity { Name = "Subir nota fiscal",   Priority = Priority.High },
-                new Activity { Name = "Atualizar relatório", Priority = Priority.Low },
-                new Activity { Name = "Responder solicitação", Priority = Priority.High },
-                new Activity { Name = "Revisar cadastro", Priority = Priority.Medium }
             };
 
             var pending = activities.Where(a => a.Status == Entities.Enums.StatusActivity.Pending);
@@ -44,7 +34,7 @@ namespace TaskStatusCounter
 
             Console.WriteLine("------------------------------------------------");
 
-            var priorities = OrderActivities.Where(a => a.Priority == Priority.High);
+            var priorities = activities.Where(a => a.Priority == Priority.High);
             int prioritiesCount = priorities.Count();
 
             foreach(var activity in priorities)
