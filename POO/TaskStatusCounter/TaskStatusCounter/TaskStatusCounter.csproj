@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Entities\Activity.cs" />
+    <Compile Include="Entities\Enums\Priority.cs" />
     <Compile Include="Entities\Enums\StatusActivity.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

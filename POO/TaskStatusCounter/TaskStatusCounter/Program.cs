@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using TaskStatusCounter.Entities;
+using TaskStatusCounter.Entities.Enums.StatusActivity;
 
 namespace TaskStatusCounter
 {
@@ -20,6 +18,16 @@ namespace TaskStatusCounter
                 new Activity() { Name = "Atualizar relatório", Status = Entities.Enums.StatusActivity.Pending},
                 new Activity() { Name = "Responder solicitação", Status = Entities.Enums.StatusActivity.Completed}
 
+            };
+
+            List<Activity> OrderActivities = new List<Activity>
+            {
+                new Activity { Name = "Enviar folha de ponto", Priority = Priority.High },
+                new Activity { Name = "Conferir benefícios", Priority = Priority.Medium },
+                new Activity { Name = "Subir nota fiscal", Priority = Priority.High },
+                new Activity { Name = "Atualizar relatório", Priority = Priority.Low },
+                new Activity { Name = "Responder solicitação", Priority = Priority.High },
+                new Activity { Name = "Revisar cadastro", Priority = Priority.Medium }
             };
 
             var pending = activities.Where(a => a.Status == Entities.Enums.StatusActivity.Pending);
