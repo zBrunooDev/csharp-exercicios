@@ -76,7 +76,9 @@ namespace TaskStatusCounter
 
             Console.WriteLine("------------------------------------------------");
 
-            var activitiesAtrasadas = activities.Where(a => a.DueDate < DateTime.Now && a.Status != StatusActivity.Completed);
+            var activitiesAtrasadas = activities
+                .Where(a => a.DueDate < DateTime.Now && a.Status != StatusActivity.Completed)
+                .OrderBy(a => a.DueDate);
 
             Console.WriteLine("Atividades atrasadas: ");
 
