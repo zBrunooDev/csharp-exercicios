@@ -76,18 +76,37 @@ namespace TaskStatusCounter
 
             Console.WriteLine("------------------------------------------------");
 
-            var activitiesAtrasadas = activities
+            var delayedActivities = activities
                 .Where(a => a.DueDate < DateTime.Now && a.Status != StatusActivity.Completed)
                 .OrderBy(a => a.DueDate);
 
             Console.WriteLine("Atividades atrasadas: ");
 
-            foreach (var activity in activitiesAtrasadas)
+            foreach (var activity in delayedActivities)
             {
                 Console.WriteLine($"{activity.Name} - {activity.DueDate}");
             }
 
-            Console.WriteLine($"Total: {activitiesAtrasadas.Count()}");
+            Console.WriteLine($"Total: {delayedActivities.Count()}");
+
+            Console.WriteLine("------------------------------------------------");
+
+            var firstDelayedActivities = activities
+                .Where(a => a.DueDate < DateTime.Now && a.Status != StatusActivity.Completed)
+                .OrderBy(a => a.DueDate).FirstOrDefault();
+
+            if(firstDelayedActivities == null)
+            {
+                Console.WriteLine("Nenhuma atividade atrasada!");
+            }
+            else
+            {
+                Console.WriteLine("Próxima atividade que precisa de atenção:\r\n ");
+
+                Console.WriteLine(firstDelayedActivities.Name);
+                Console.WriteLine($"Vencimentos: {firstDelayedActivities.DueDate.ToString("dd/MM/yyyy")}");
+            }
+            
 
         }
     }
