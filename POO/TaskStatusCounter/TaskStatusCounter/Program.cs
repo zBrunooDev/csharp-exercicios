@@ -106,7 +106,21 @@ namespace TaskStatusCounter
                 Console.WriteLine(firstDelayedActivities.Name);
                 Console.WriteLine($"Vencimentos: {firstDelayedActivities.DueDate.ToString("dd/MM/yyyy")}");
             }
-            
+
+            Console.WriteLine("------------------------------------------------");
+
+            var anyActivities = activities.Any(a =>
+                    a.Priority == Priority.High &&
+                    a.Status != StatusActivity.Completed);
+
+            if (anyActivities)
+            {
+                Console.WriteLine("Existem atividades pendentes!");
+            }
+            else
+            {
+                Console.WriteLine("Nenhuma atividade urgente encontrada!");
+            }
 
         }
     }
