@@ -10,6 +10,14 @@ public class HomeController : Controller
     {
         string message = "Hello, World!";
         ViewBag.Message = message;
+        string name = "Bruno";
+        string profissao = "Desenvolvedor";
+        string stack = "C#";
+        
+        ViewBag.Name = name;
+        ViewBag.Profissao = profissao;
+        ViewBag.Stack = stack;
+
         return View();
     }
 
