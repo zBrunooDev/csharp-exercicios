@@ -8,6 +8,8 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        string message = "Hello, World!";
+        ViewBag.Message = message;
         return View();
     }
 
